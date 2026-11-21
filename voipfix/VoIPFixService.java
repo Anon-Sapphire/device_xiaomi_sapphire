@@ -92,12 +92,14 @@ public class VoIPFixService extends Service {
                     log("Call is active, monitoring for VoIP streams");
                     // Apply fix with slight delay to let audio streams initialize
                     mHandler.postDelayed(() -> applyVolumeButtonFix(), 1000);
+                    updateCallPolling();
                 } else if (TelephonyManager.EXTRA_STATE_IDLE.equals(state)) {
                     // Call ended
                     mVoIPCallActive = false;
                     mIsFixApplied = false;
                     mPendingSpeakerFix = false;
                     log("Call ended, resetting VoIP fix state");
+                    updateCallPolling();
                 }
             }
         }
@@ -120,14 +122,28 @@ public class VoIPFixService extends Service {
         filter.addAction(AudioManager.STREAM_MUTE_CHANGED_ACTION);
         registerReceiver(mReceiver, filter);
         
-        // Start a background monitoring task to detect VoIP streams and speaker changes
-        mHandler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                checkVoIPAndSpeakerState();
-                mHandler.postDelayed(this, 500); // Check every 500ms
-            }
-        }, 500);
+        // React to audio mode changes instead of polling getMode() around the
+        // clock. Speaker state is only polled while a VoIP call is active.
+        mAudioManager.addOnModeChangedListener(getMainExecutor(), mModeListener);
+        checkVoIPAndSpeakerState();
+    }
+
+    private final AudioManager.OnModeChangedListener mModeListener = mode -> {
+        checkVoIPAndSpeakerState();
+    };
+
+    private final Runnable mCallPoll = new Runnable() {
+        @Override
+        public void run() {
+            checkVoIPAndSpeakerState();
+        }
+    };
+
+    private void updateCallPolling() {
+        mHandler.removeCallbacks(mCallPoll);
+        if (mVoIPCallActive) {
+            mHandler.postDelayed(mCallPoll, 500);
+        }
     }
     
     private void checkVoIPAndSpeakerState() {
@@ -166,6 +182,7 @@ public class VoIPFixService extends Service {
             mPendingSpeakerFix = false;
             log("VoIP activity ended, resetting fix state");
         }
+        updateCallPolling();
     }
     
     private void scheduleMultipleFixes() {
@@ -248,6 +265,8 @@ public class VoIPFixService extends Service {
 
     @Override
     public void onDestroy() {
+        mHandler.removeCallbacks(mCallPoll);
+        mAudioManager.removeOnModeChangedListener(mModeListener);
         unregisterReceiver(mReceiver);
         super.onDestroy();
         log("VoIPFix Service destroyed");
