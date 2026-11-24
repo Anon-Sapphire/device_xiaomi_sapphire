@@ -77,6 +77,10 @@
          that can be set by the user. -->
     <item name="config_screenBrightnessDozeFloat" format="float" type="dimen">0.06667</item>
 
+    <!-- Set the doze (AOD) brightness at once instead of ramping to it. With a
+         ramp the AOD faded for 1.5-3.7 s after the screen was turned off. -->
+    <bool name="config_displayBrightnessBucketsInDoze">true</bool>
+
     <!-- The restoring is handled by modem if it is true-->
     <bool name="skip_restoring_network_selection" translatable="false">true</bool>
 
