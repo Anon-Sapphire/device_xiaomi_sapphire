@@ -27,3 +27,6 @@ binder_call(system_app, vendor_hal_gnss_qti)
 allow system_app vendor_sysfs_iio:dir r_dir_perms;
 allow system_app sysfs:lnk_file { getattr read };
 allow system_app vendor_sysfs_battery_supply:file w_file_perms;
+
+# KProfiles: Settings > Battery > Performance profile
+set_prop(system_app, vendor_kprofile_prop)

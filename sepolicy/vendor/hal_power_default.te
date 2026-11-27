@@ -22,3 +22,13 @@ allow hal_power_default {
   file
   lnk_file
 } rw_file_perms;
+
+# powerhint.json nodes: GPU devfreq limits
+allow hal_power_default vendor_sysfs_kgsl:dir search;
+allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
+
+# ADPF hint sessions set uclamp on the threads of the session owner
+allow hal_power_default self:global_capability_class_set sys_nice;
+
+# KProfiles: the profile chosen in Settings
+get_prop(hal_power_default, vendor_kprofile_prop)
