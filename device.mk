@@ -436,6 +436,7 @@ PRODUCT_PACKAGES += \
     CarrierConfigResCommon \
     FrameworksResCommon \
     FrameworksResTarget \
+    SapphireNcmTetheringOverlay \
     SystemUIResCommon \
     TelecommResCommon \
     TelephonyResCommon \
