@@ -80,6 +80,21 @@ on property:sys.boot_completed=1
     # Only owner can acces this node
     chmod 440 /proc/net/unix
 
+# NFC HAL: only sapphiren has the NFC chip. As a plain class hal service it
+# was started on sapphire too and only stopped again by "on boot" above,
+# racing the HAL's own startup, which on sapphire aborts with "Could not
+# register service for NFC HAL Iface" and leaves a tombstone. Keep it
+# disabled and start it on sapphiren only.
+service vendor.st_nfc_hal_service /vendor/bin/hw/android.hardware.nfc@1.2-service.st
+    override
+    class hal
+    user nfc
+    group nfc
+    disabled
+
+on boot && property:ro.boot.hwname=sapphiren
+    start vendor.st_nfc_hal_service
+
 service stflashtool /vendor/bin/STFlashTool
     class late_start
     group nfc
