@@ -535,7 +535,9 @@ PRODUCT_PACKAGES += \
     sensors.xiaomi.v2
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
+    $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
+    $(LOCAL_PATH)/configs/sensors/vendor.adsp-wait.sh:$(TARGET_COPY_OUT_VENDOR)/bin/vendor.adsp-wait.sh \
+    $(LOCAL_PATH)/configs/sensors/vendor.sensors.wait.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sensors.wait.rc
 
 # Sensors
 PRODUCT_PACKAGES += \

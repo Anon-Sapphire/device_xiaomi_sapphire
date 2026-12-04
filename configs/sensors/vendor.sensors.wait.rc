@@ -1,0 +1,49 @@
+# The sensors stack talks to the ADSP, which is booted at early-boot and
+# whose firmware ueventd loads behind the modem, CDSP and GPU images, so it
+# can take 7 s or more to run. Started before that, sscrpcd and the sensors
+# HAL come up without sensors and stay that way until the next reboot.
+# Hold them back until the ADSP runs (the same gating as Wibu's tree,
+# dd14f00 "sensors: start sensors HAL only after ADSP is up").
+#
+# The services are defined by vendor blobs and hardware/xiaomi; they are
+# overridden here as disabled. This file is named so that init parses it
+# after vendor.sensors.qti.rc and vendor.sensors.sscrpcd.rc, which an
+# override needs.
+
+service vendor.adsp-wait /vendor/bin/vendor.adsp-wait.sh
+    user root
+    group root
+    seclabel u:r:vendor_qti_init_shell:s0
+    oneshot
+    disabled
+
+on boot
+    start vendor.adsp-wait
+
+on property:init.svc.vendor.adsp-wait=stopped
+    start vendor.sensors
+    start vendor.sensors.qti
+    start vendor.sensors-hal-multihal
+
+service vendor.sensors /vendor/bin/sscrpcd sensorspd
+    override
+    disabled
+    user system
+    group system wakelock
+    capabilities BLOCK_SUSPEND
+    shutdown critical
+
+service vendor.sensors.qti /vendor/bin/sensors.qti
+    override
+    disabled
+    user system
+    group system
+
+service vendor.sensors-hal-multihal /vendor/bin/hw/android.hardware.sensors-service.xiaomi-multihal
+    override
+    disabled
+    user system
+    group system wakelock context_hub input uhid
+    task_profiles ServiceCapacityLow
+    capabilities BLOCK_SUSPEND
+    rlimit rtprio 10 10
