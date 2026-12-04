@@ -36,5 +36,3 @@ r_dir_file(system_app, {
 allow system_app vendor_sysfs_battery_supply:file w_file_perms;
 allow system_app vendor_sysfs_iio:file w_file_perms;
 
-# KProfiles: Settings > Battery > Performance profile
-set_prop(system_app, vendor_kprofile_prop)

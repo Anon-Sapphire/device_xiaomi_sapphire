@@ -4,7 +4,7 @@
 //
 
 // Device modes for the libperfmgr power HAL: double tap to wake and the
-// KProfiles switch (persist.vendor.kprofile.mode)
+// KProfiles switch (persist.sys.kprofile.mode)
 cc_library_static {
     name: "libperfmgr-ext-sapphire",
     defaults: [

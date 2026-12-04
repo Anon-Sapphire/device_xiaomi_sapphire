@@ -12,3 +12,6 @@ binder_call(system_app, vold)
 
 # Allow system apps to check supported filesystems
 allow system_app proc_filesystems:file r_file_perms;
+
+# KProfiles: Settings > Battery > Performance profile
+set_prop(system_app, kprofile_prop)

@@ -31,7 +31,7 @@ allow hal_power_default vendor_sysfs_kgsl:file rw_file_perms;
 allow hal_power_default self:global_capability_class_set sys_nice;
 
 # KProfiles: the profile chosen in Settings
-get_prop(hal_power_default, vendor_kprofile_prop)
+get_prop(hal_power_default, kprofile_prop)
 
 # ADPF sets uclamp (sched_setattr) on the threads of each hint session:
 # app render threads, SurfaceFlinger and system_server. App processes

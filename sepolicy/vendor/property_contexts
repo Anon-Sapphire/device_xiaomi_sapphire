@@ -25,5 +25,3 @@ ro.vendor.camera.res.fmq.size  u:object_r:vendor_camera_res_prop:s0
 # NFC
 ro.nfc.port                              u:object_r:vendor_nfc_prop:s0
 
-# KProfiles
-persist.vendor.kprofile.mode     u:object_r:vendor_kprofile_prop:s0 exact enum battery balanced performance

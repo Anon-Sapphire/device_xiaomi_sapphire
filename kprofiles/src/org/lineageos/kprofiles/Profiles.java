@@ -9,7 +9,7 @@ import android.os.SystemProperties;
 import android.util.Log;
 
 /**
- * The profile lives in persist.vendor.kprofile.mode. The power HAL watches it
+ * The profile lives in persist.sys.kprofile.mode. The power HAL watches it
  * and holds the matching powerhint.json hint (PROFILE_BATTERY or
  * PROFILE_PERFORMANCE; Balanced is the stock tuning) while the screen is on,
  * so nothing in this app has to run for a profile to stay in effect.
@@ -17,7 +17,7 @@ import android.util.Log;
 final class Profiles {
 
     private static final String TAG = "KProfiles";
-    private static final String PROP = "persist.vendor.kprofile.mode";
+    private static final String PROP = "persist.sys.kprofile.mode";
 
     static final String BATTERY = "battery";
     static final String BALANCED = "balanced";

@@ -1,1 +1,4 @@
 type vendor_camera_res_prop, property_type, vendor_property_type;
+
+# KProfiles, set by KProfiles (system_app), read by the power HAL
+system_public_prop(kprofile_prop)

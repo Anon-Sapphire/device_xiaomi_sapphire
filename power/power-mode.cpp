@@ -86,7 +86,7 @@ bool setTapToWake(bool enabled) {
 // turns it into the PROFILE_* hints of powerhint.json, so it survives a
 // reboot and a HAL restart without anything else running. Balanced is the
 // stock tuning (no hint). A profile only holds while the screen is on.
-constexpr const char* kProfileProp = "persist.vendor.kprofile.mode";
+constexpr const char* kProfileProp = "persist.sys.kprofile.mode";
 
 using ::android::perfmgr::HintManager;
 

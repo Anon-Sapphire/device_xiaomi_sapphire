@@ -11,6 +11,7 @@
   usb_uvc_config_prop
   vendor_afp_prop
   vendor_bt_prop
+  kprofile_prop
   vendor_camera_res_prop
   vendor_dataservice_app
   vendor_display_notch_prop
