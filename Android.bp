@@ -1,6 +1,6 @@
 soong_namespace {
     imports: [
-        "hardware/google/pixel/power-libperfmgr",
+        "hardware/google/pixel",
         "hardware/qcom-caf/bootctrl",
         "hardware/xiaomi",
     ],
