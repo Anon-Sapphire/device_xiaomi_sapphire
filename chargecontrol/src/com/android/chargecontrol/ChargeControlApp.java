@@ -17,8 +17,10 @@ import android.os.UserHandle;
 
 public class ChargeControlApp extends Application {
 
-    // Let the PD policy manager finish its own negotiation first
-    private static final long CHECK_DELAY_MS = 5000;
+    // Let the PD policy manager finish its own negotiation first. On sapphire
+    // PD can take close to 10 s after the attach, so an earlier check would
+    // reset chargers that were about to come up anyway.
+    private static final long CHECK_DELAY_MS = 12000;
     private static final long BOOT_CHECK_DELAY_MS = 15000;
 
     private Handler mHandler;

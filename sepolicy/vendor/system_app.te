@@ -23,10 +23,18 @@ binder_call(system_app, hal_ir_default)
 binder_call(system_app, hal_memtrack_default)
 binder_call(system_app, vendor_hal_gnss_qti)
 
-# ChargeControl: charge modes and Type-C reset through the smb5 IIO device
-allow system_app vendor_sysfs_iio:dir r_dir_perms;
+# ChargeControl: charge modes and Type-C reset through the smb5 IIO device.
+# The PD check reads usb/online, qcom-battery/typec_mode and the smb5 iio
+# name and usb_pd_active channel; with write-only access those reads failed,
+# the check always saw "not stuck" and the Type-C reset never ran.
 allow system_app sysfs:lnk_file { getattr read };
+r_dir_file(system_app, {
+  vendor_sysfs_battery_supply
+  vendor_sysfs_iio
+  vendor_sysfs_usb_supply
+})
 allow system_app vendor_sysfs_battery_supply:file w_file_perms;
+allow system_app vendor_sysfs_iio:file w_file_perms;
 
 # KProfiles: Settings > Battery > Performance profile
 set_prop(system_app, vendor_kprofile_prop)

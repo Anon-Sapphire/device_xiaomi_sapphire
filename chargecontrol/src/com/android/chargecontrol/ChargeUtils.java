@@ -49,8 +49,8 @@ public final class ChargeUtils {
     // The charger keeps its PD contract for ~2s after CC goes high-Z;
     // re-enabling CC earlier makes the PMIC flag a legacy cable again.
     private static final long CC_OFF_MS = 3000;
-    private static final long PD_SETTLE_MS = 6000;
-    private static final int PD_RETRIES = 3;
+    private static final long PD_SETTLE_MS = 10000;
+    private static final int PD_RETRIES = 2;
 
     private ChargeUtils() {}
 
@@ -87,22 +87,37 @@ public final class ChargeUtils {
      */
     public static void fixStuckPd() {
         String iio = findSmb5Iio();
-        if (iio == null) return;
+        if (iio == null) {
+            Log.w(TAG, "qpnp-smb5 iio device not found, skipping the PD check");
+            return;
+        }
+        int tries = 0;
         for (int i = 0; i < PD_RETRIES && isPdStuck(iio); i++) {
+            tries++;
             Log.i(TAG, "PD not negotiated, resetting Type-C (attempt " + (i + 1) + ")");
             writeLine(iio + "/" + POWER_ROLE, ROLE_NONE);
             SystemClock.sleep(CC_OFF_MS);
             writeLine(iio + "/" + POWER_ROLE, ROLE_DUAL);
             SystemClock.sleep(PD_SETTLE_MS);
         }
+        if (tries > 0) {
+            Log.i(TAG, "pd_active=" + readLine(iio + "/" + PD_ACTIVE) + " after " + tries
+                    + " Type-C reset(s)");
+        }
     }
 
     private static boolean isPdStuck(String iio) {
         // A PC (default current) legitimately has no PD; only a 1.5A/3A source does
         String typec = readLine(TYPEC_MODE);
+        String pd = readLine(iio + "/" + PD_ACTIVE);
+        if (typec == null || pd == null) {
+            // Unreadable inputs used to make this silently report "not stuck"
+            Log.w(TAG, "Cannot read typec_mode or usb_pd_active, skipping the PD check");
+            return false;
+        }
         return "1".equals(readLine(USB_ONLINE))
-                && "0".equals(readLine(iio + "/" + PD_ACTIVE))
-                && typec != null && typec.contains("high current");
+                && "0".equals(pd)
+                && typec.contains("high current");
     }
 
     private static String findSmb5Iio() {

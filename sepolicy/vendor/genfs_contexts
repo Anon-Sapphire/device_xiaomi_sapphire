@@ -6,6 +6,9 @@ genfscon sysfs /devices/platform/soc/soc:ant_check_div/wakeup/wakeup1 u:object_r
 
 # Battery
 genfscon sysfs /class/qcom-battery/quick_charge_type                               u:object_r:vendor_sysfs_battery_supply:s0
+# qpnp-smb5 IIO channels (ChargeControl's Type-C reset); unlabelled they are
+# plain sysfs, which system_app may not write
+genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/0-02/1c40000.qcom,spmi:qcom,pm7250b@2:qcom,qpnp-smb5/iio:device u:object_r:vendor_sysfs_iio:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/usb(/.*)? u:object_r:vendor_sysfs_usb_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/power_supply/battery(/.*)? u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /devices/platform/soc/soc:qcom,nopmi-chg/qcom-battery/odm_battery(/.*)? u:object_r:vendor_sysfs_battery_supply:s0
