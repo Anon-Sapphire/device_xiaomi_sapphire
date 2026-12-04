@@ -646,7 +646,7 @@ PRODUCT_COPY_FILES += \
 
 # KProfiles (Settings > Battery > Performance profile, and a QS tile)
 PRODUCT_PACKAGES += \
-    KProfiles
+    SapphireKProfiles
 
 # Vibrator
 PRODUCT_PACKAGES += \
