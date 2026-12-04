@@ -38,8 +38,6 @@ on boot && property:ro.boot.hwname=sapphire
     setprop ro.vendor.se.type ""
 
 on boot
-    chmod 0666 /dev/goodix_fp
-    chown system system /dev/goodix_fp
     chmod 0666 /dev/xiaomi-fp
     chown system system /dev/xiaomi-fp
     chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/irq
