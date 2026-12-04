@@ -438,7 +438,6 @@ PRODUCT_PACKAGES += \
     FrameworksResTarget \
     SapphireNcmTetheringOverlay \
     SystemUIResCommon \
-    TelecommResCommon \
     TelephonyResCommon \
     WifiResCommon \
     WifiResTarget \
