@@ -86,6 +86,12 @@ void vendor_load_properties() {
        }
     }
 
+    // NFC features live in vendor/etc/permissions/sku_sapphiren, which
+    // SystemConfig only reads when the vendor SKU matches. Without this the
+    // NFC service on sapphire (no NFC chip) waits for a HAL that never
+    // starts and gets restarted every 15 s.
+    property_override("ro.boot.product.vendor.sku", hwname);
+
     // Set hardware revision
     property_override("ro.boot.hardware.revision", GetProperty("ro.boot.hwversion", "").c_str());
 
