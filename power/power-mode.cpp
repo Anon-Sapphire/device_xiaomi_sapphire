@@ -85,8 +85,10 @@ bool setTapToWake(bool enabled) {
 // Settings. The app only stores the choice in a persist property; the HAL
 // turns it into the PROFILE_* hints of powerhint.json, so it survives a
 // reboot and a HAL restart without anything else running. Balanced is the
-// stock tuning (no hint). A profile only holds while the screen is on.
+// stock tuning (no hint). A profile only holds while the screen is on; with
+// "Battery when screen off" on, PROFILE_BATTERY is held while it is off.
 constexpr const char* kProfileProp = "persist.sys.kprofile.mode";
+constexpr const char* kAutoProp = "persist.sys.kprofile.auto";
 
 using ::android::perfmgr::HintManager;
 
@@ -105,7 +107,10 @@ std::string hintFor(const std::string& mode) {
 // Called with gProfileLock held
 void applyProfileLocked() {
     const bool screenOn = gInteractive && !gDisplayInactive;
-    const std::string want = screenOn ? gWantedHint : "";
+    // Read here rather than watched: it can only change from Settings, with
+    // the screen on, and takes effect at the next screen off
+    const bool autoBattery = android::base::GetBoolProperty(kAutoProp, false);
+    const std::string want = screenOn ? gWantedHint : (autoBattery ? "PROFILE_BATTERY" : "");
     if (want == gProfileHint) return;
 
     HintManager* hm = HintManager::GetInstance();

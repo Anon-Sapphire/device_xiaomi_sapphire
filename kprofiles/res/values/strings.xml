@@ -4,17 +4,34 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <string name="kprofiles_title">Performance profile</string>
+    <string name="kprofiles_title">KProfiles</string>
     <string name="kprofiles_summary">Battery, Balanced or Performance</string>
     <string name="tile_label">Profile</string>
 
-    <string name="profile_category">Profile</string>
-    <string name="profile_battery_title">Battery</string>
-    <string name="profile_battery_summary">Lower CPU and GPU limits for longer battery life</string>
-    <string name="profile_balanced_title">Balanced</string>
-    <string name="profile_balanced_summary">Stock tuning, boosts only when you touch or open apps</string>
-    <string name="profile_performance_title">Performance</string>
-    <string name="profile_performance_summary">Higher CPU and GPU floors for smoother games, uses more battery</string>
+    <string name="profile_title">Profile</string>
 
-    <string name="kprofiles_footer">The profile applies while the screen is on and is kept after a reboot. Battery Saver and the temperature limits still apply on top of it.</string>
+    <string name="profile_battery_title">Battery</string>
+    <string name="profile_battery_short">Longer battery life</string>
+    <string name="profile_battery_summary">Lower CPU and GPU limits for longer battery life.</string>
+    <string name="profile_battery_tags">CPU capped · GPU capped · Light touch boost</string>
+
+    <string name="profile_balanced_title">Balanced</string>
+    <string name="profile_balanced_short">Stock tuning</string>
+    <string name="profile_balanced_summary">Stock tuning. Boosts only when you touch or open apps.</string>
+    <string name="profile_balanced_tags">Stock CPU · Stock GPU · Normal touch boost</string>
+
+    <string name="profile_performance_title">Performance</string>
+    <string name="profile_performance_short">Smoother games</string>
+    <string name="profile_performance_summary">Higher CPU and GPU floors for smoother games. Uses more battery.</string>
+    <string name="profile_performance_tags">CPU floor up · GPU max · Strong touch boost</string>
+
+    <string name="footer_mode"><xliff:g id="profile" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%1$s</xliff:g> mode</string>
+
+    <string name="auto_battery_title">Battery when screen off</string>
+    <string name="auto_battery_summary">Saves power while the phone sleeps</string>
+
+    <string name="add_tile_title">Add Quick Settings tile</string>
+    <string name="add_tile_summary">Switch profiles from the panel</string>
+    <string name="add_tile_added">Tile added</string>
+    <string name="add_tile_already">Tile is already in Quick Settings</string>
 </resources>

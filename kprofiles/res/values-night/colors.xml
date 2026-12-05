@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="kprofile_battery_bg">#0F3D30</color>
+    <color name="kprofile_battery_fg">#7FD8B5</color>
+    <color name="kprofile_balanced_bg">#0C2F55</color>
+    <color name="kprofile_balanced_fg">#9CC7F2</color>
+    <color name="kprofile_performance_bg">#4A1D0F</color>
+    <color name="kprofile_performance_fg">#F2A98C</color>
+    <color name="kprofile_neutral_bg">#2C2C2C</color>
+    <color name="kprofile_neutral_fg">#BBBBBB</color>
+</resources>

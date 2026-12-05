@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp"
+    android:height="40dp"
+    android:viewportWidth="40"
+    android:viewportHeight="40">
+    <path
+        android:fillColor="@color/kprofile_neutral_bg"
+        android:pathData="M20,0a20,20 0,1 1,0 40a20,20 0,1 1,0 -40z" />
+    <group
+        android:translateX="8"
+        android:translateY="8">
+        <path
+            android:fillColor="@color/kprofile_neutral_fg"
+            android:pathData="M3,3h8v8H3V3zM13,3h8v8h-8V3zM3,13h8v8H3V13zM18,13h-2v3h-3v2h3v3h2v-3h3v-2h-3V13z" />
+    </group>
+</vector>

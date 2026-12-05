@@ -7,35 +7,30 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/kprofiles_title">
 
-    <PreferenceCategory
-        android:key="profile_category"
-        android:title="@string/profile_category">
+    <PreferenceCategory android:key="main">
 
-        <com.android.settingslib.widget.SelectorWithWidgetPreference
-            android:key="battery"
-            android:icon="@drawable/ic_kprofile_battery"
-            android:title="@string/profile_battery_title"
-            android:summary="@string/profile_battery_summary"
+        <Preference
+            android:key="profile"
+            android:title="@string/profile_title"
             android:persistent="false" />
 
-        <com.android.settingslib.widget.SelectorWithWidgetPreference
-            android:key="balanced"
-            android:icon="@drawable/ic_kprofile_balanced"
-            android:title="@string/profile_balanced_title"
-            android:summary="@string/profile_balanced_summary"
+        <SwitchPreferenceCompat
+            android:key="auto_battery"
+            android:icon="@drawable/ic_kprofile_badge_auto"
+            android:title="@string/auto_battery_title"
+            android:summary="@string/auto_battery_summary"
             android:persistent="false" />
 
-        <com.android.settingslib.widget.SelectorWithWidgetPreference
-            android:key="performance"
-            android:icon="@drawable/ic_kprofile_performance"
-            android:title="@string/profile_performance_title"
-            android:summary="@string/profile_performance_summary"
+        <Preference
+            android:key="add_tile"
+            android:icon="@drawable/ic_kprofile_badge_tile"
+            android:title="@string/add_tile_title"
+            android:summary="@string/add_tile_summary"
             android:persistent="false" />
     </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="footer"
-        android:title="@string/kprofiles_footer"
         android:selectable="false" />
 
 </PreferenceScreen>

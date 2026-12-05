@@ -18,6 +18,8 @@ final class Profiles {
 
     private static final String TAG = "KProfiles";
     private static final String PROP = "persist.sys.kprofile.mode";
+    // When set, the power HAL holds PROFILE_BATTERY while the screen is off
+    private static final String AUTO_PROP = "persist.sys.kprofile.auto";
 
     static final String BATTERY = "battery";
     static final String BALANCED = "balanced";
@@ -44,6 +46,20 @@ final class Profiles {
         }
     }
 
+    static boolean getAuto() {
+        return SystemProperties.getBoolean(AUTO_PROP, false);
+    }
+
+    static boolean setAuto(boolean enabled) {
+        try {
+            SystemProperties.set(AUTO_PROP, enabled ? "1" : "0");
+            return true;
+        } catch (RuntimeException e) {
+            Log.e(TAG, "Failed to set " + AUTO_PROP, e);
+            return false;
+        }
+    }
+
     /** Battery, Balanced, Performance, then back to Battery. */
     static String next(String mode) {
         for (int i = 0; i < ALL.length; i++) {
@@ -65,6 +81,39 @@ final class Profiles {
             case BATTERY: return R.drawable.ic_kprofile_battery;
             case PERFORMANCE: return R.drawable.ic_kprofile_performance;
             default: return R.drawable.ic_kprofile_balanced;
+        }
+    }
+
+    static int shortRes(String mode) {
+        switch (mode) {
+            case BATTERY: return R.string.profile_battery_short;
+            case PERFORMANCE: return R.string.profile_performance_short;
+            default: return R.string.profile_balanced_short;
+        }
+    }
+
+    static int summaryRes(String mode) {
+        switch (mode) {
+            case BATTERY: return R.string.profile_battery_summary;
+            case PERFORMANCE: return R.string.profile_performance_summary;
+            default: return R.string.profile_balanced_summary;
+        }
+    }
+
+    static int tagsRes(String mode) {
+        switch (mode) {
+            case BATTERY: return R.string.profile_battery_tags;
+            case PERFORMANCE: return R.string.profile_performance_tags;
+            default: return R.string.profile_balanced_tags;
+        }
+    }
+
+    /** Coloured round badge used in Settings. */
+    static int badgeRes(String mode) {
+        switch (mode) {
+            case BATTERY: return R.drawable.ic_kprofile_badge_battery;
+            case PERFORMANCE: return R.drawable.ic_kprofile_badge_performance;
+            default: return R.drawable.ic_kprofile_badge_balanced;
         }
     }
 }
