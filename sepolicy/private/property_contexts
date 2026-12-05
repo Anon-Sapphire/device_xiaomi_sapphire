@@ -16,3 +16,6 @@ ro.wlan.chip                   u:object_r:vendor_public_vendor_default_prop:s0
 # KProfiles
 persist.sys.kprofile.mode      u:object_r:kprofile_prop:s0 exact enum battery balanced performance
 persist.sys.kprofile.auto      u:object_r:kprofile_prop:s0 exact bool
+
+# Sunlight mode
+sys.sunlight.hbm               u:object_r:sunlight_prop:s0 exact int

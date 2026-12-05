@@ -2,3 +2,6 @@ type vendor_camera_res_prop, property_type, vendor_property_type;
 
 # KProfiles, set by KProfiles (system_app), read by the power HAL
 system_public_prop(kprofile_prop)
+
+# Sunlight mode HBM level, set by Sunlight (system_app), read by vendor.sunlight-hbm
+system_public_prop(sunlight_prop)

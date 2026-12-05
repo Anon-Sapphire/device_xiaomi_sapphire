@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="sunlight_title">Sunlight mode</string>
+    <string name="sunlight_summary">Brighter screen in direct sun</string>
+
+    <string name="enable_title">Sunlight mode</string>
+    <string name="enable_summary_on">Brighter screen in direct sun</string>
+    <string name="enable_summary_off">Off</string>
+
+    <string name="when_title">When to boost</string>
+    <string name="when_auto_title">Automatic</string>
+    <string name="when_auto_short">Only in strong sunlight, needs auto-brightness</string>
+    <string name="when_max_title">At full brightness</string>
+    <string name="when_max_short">Also when the slider is at 100%</string>
+
+    <string name="status_title">Right now</string>
+    <string name="status_light">Light (lux)</string>
+    <string name="status_brightness">Brightness</string>
+    <string name="status_temp">Temp</string>
+    <string name="status_none">—</string>
+    <string name="status_off">Off</string>
+    <string name="status_screen_off">Screen off</string>
+    <string name="status_needs_auto">Waiting for auto-brightness</string>
+    <string name="status_waiting">Normal · not bright enough</string>
+    <string name="status_boosting">Boost on · bright sunlight</string>
+    <string name="status_hot">Paused · phone is hot</string>
+    <string name="status_normal">Normal</string>
+
+    <string name="add_tile_title">Add Quick Settings tile</string>
+    <string name="add_tile_summary">Turn Sunlight mode on and off from the panel</string>
+    <string name="add_tile_added">Tile added</string>
+    <string name="add_tile_already">Tile is already in Quick Settings</string>
+    <string name="tile_label">Sunlight</string>
+
+    <string name="footer_title">How it works</string>
+    <string name="footer_auto">When auto-brightness is on and the light sensor sees strong sunlight, the screen goes above its normal maximum. It drops back as soon as you are in shade.</string>
+    <string name="footer_max">Works like Automatic, and also boosts when you set the slider to 100% yourself in bright light.</string>
+    <string name="footer_common">The boost only applies while the screen is at its normal maximum, and pauses itself if the phone gets hot.</string>
+    <string name="footer_tags">Up to 2× brightness · Auto off when hot · Uses more battery</string>
+
+    <string name="heat_channel">Sunlight mode</string>
+    <string name="heat_title">Sunlight mode paused</string>
+    <string name="heat_text">Phone is hot. Brightness lowered until it cools down.</string>
+</resources>

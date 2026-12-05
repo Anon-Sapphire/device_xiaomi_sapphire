@@ -1,0 +1,10 @@
+# Sunlight mode: raises the panel into its HBM range (mi_disp ioctl) at the
+# level the Sunlight app publishes, and back to 2047 when it is cleared.
+# Everything goes through /dev/mi_display/disp_feature.
+type vendor_sunlight_hbm, domain;
+type vendor_sunlight_hbm_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_sunlight_hbm)
+
+allow vendor_sunlight_hbm vendor_displayfeature_device:chr_file { ioctl open read write };
+get_prop(vendor_sunlight_hbm, sunlight_prop)

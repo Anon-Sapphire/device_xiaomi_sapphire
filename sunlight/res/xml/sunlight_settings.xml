@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory android:key="main">
+
+        <SwitchPreferenceCompat
+            android:key="enabled"
+            android:title="@string/enable_title"
+            android:persistent="false" />
+
+        <Preference
+            android:key="when"
+            android:title="@string/when_title"
+            android:persistent="false" />
+
+        <org.lineageos.sunlight.SunlightStatusPreference
+            android:key="status"
+            android:selectable="false"
+            android:persistent="false" />
+
+        <Preference
+            android:key="add_tile"
+            android:icon="@drawable/ic_sun_badge_tile"
+            android:title="@string/add_tile_title"
+            android:summary="@string/add_tile_summary"
+            android:persistent="false" />
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="footer"
+        android:selectable="false" />
+
+</PreferenceScreen>

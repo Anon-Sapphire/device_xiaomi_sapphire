@@ -15,3 +15,6 @@ allow system_app proc_filesystems:file r_file_perms;
 
 # KProfiles: Settings > Battery > Performance profile
 set_prop(system_app, kprofile_prop)
+
+# Sunlight mode: Settings > Display > Sunlight mode
+set_prop(system_app, sunlight_prop)

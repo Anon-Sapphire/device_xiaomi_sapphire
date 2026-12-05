@@ -1,0 +1,4 @@
+service vendor.sunlight-hbm /vendor/bin/vendor.sunlight-hbm
+    class late_start
+    user system
+    group system graphics

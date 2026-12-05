@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="sun_bg">#4A3500</color>
+    <color name="sun_fg">#F5C46B</color>
+    <color name="sun_neutral_bg">#2C2C2C</color>
+    <color name="sun_neutral_fg">#BBBBBB</color>
+    <color name="sun_stat_bg">#262626</color>
+</resources>

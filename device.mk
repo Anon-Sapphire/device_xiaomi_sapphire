@@ -648,6 +648,11 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     SapphireKProfiles
 
+# Sunlight mode (Settings > Display > Sunlight mode, and a QS tile)
+PRODUCT_PACKAGES += \
+    SapphireSunlight \
+    vendor.sunlight-hbm
+
 # Vibrator
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service
