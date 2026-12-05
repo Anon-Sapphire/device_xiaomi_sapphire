@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="chg_slow_bg">#E1F5EE</color>
+    <color name="chg_slow_fg">#0F6E56</color>
+    <color name="chg_fast_bg">#E6F1FB</color>
+    <color name="chg_fast_fg">#185FA5</color>
+    <color name="chg_super_bg">#FAECE7</color>
+    <color name="chg_super_fg">#993C1D</color>
+    <color name="chg_neutral_bg">#EEEEEE</color>
+    <color name="chg_neutral_fg">#5F5E5A</color>
+    <color name="chg_stat_bg">#F1F1F1</color>
+</resources>

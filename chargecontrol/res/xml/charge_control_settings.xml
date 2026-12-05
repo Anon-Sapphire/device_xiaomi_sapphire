@@ -4,21 +4,23 @@
 
      SPDX-License-Identifier: Apache-2.0
 -->
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <ListPreference
-        android:key="charge_mode"
-        android:defaultValue="super"
-        android:icon="@drawable/ic_charge_control"
-        android:title="@string/charge_mode_title"
-        android:entries="@array/charge_mode_entries"
-        android:entryValues="@array/charge_mode_values"
-        app:useSimpleSummaryProvider="true" />
+    <PreferenceCategory android:key="main">
+
+        <Preference
+            android:key="charge_mode"
+            android:title="@string/charge_mode_title"
+            android:persistent="false" />
+
+        <com.android.chargecontrol.ChargeStatsPreference
+            android:key="charge_stats"
+            android:selectable="false"
+            android:persistent="false" />
+    </PreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="charge_mode_footer"
-        android:title="@string/charge_mode_footer"
         android:selectable="false" />
 
 </PreferenceScreen>

@@ -13,5 +13,32 @@
     <string name="charge_mode_fast">Fast (about 15 W)</string>
     <string name="charge_mode_super">Super fast (33 W)</string>
 
+    <string name="mode_slow_title">Slow</string>
+    <string name="mode_slow_short">About 7 W, coolest</string>
+    <string name="mode_slow_summary">Charges at about 7 W. Keeps the phone cool and is the gentlest on the battery. Good for overnight.</string>
+    <string name="mode_slow_tags">About 7 W · Coolest · Overnight</string>
+
+    <string name="mode_fast_title">Fast</string>
+    <string name="mode_fast_short">About 15 W</string>
+    <string name="mode_fast_summary">Charges at about 15 W. A good mix of speed and battery health for daily use.</string>
+    <string name="mode_fast_tags">About 15 W · Warm · Daily use</string>
+
+    <string name="mode_super_title">Super fast</string>
+    <string name="mode_super_short">33 W, needs the original charger</string>
+    <string name="mode_super_summary">Full 33 W with the original charger. Fastest, and the phone gets warmer. Other chargers charge at their own speed.</string>
+    <string name="mode_super_tags">33 W · Gets warm · Original charger</string>
+
+    <string name="footer_mode"><xliff:g id="mode" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%1$s</xliff:g> charging</string>
+
+    <string name="stats_title">Right now</string>
+    <string name="stats_charging">Charging</string>
+    <string name="stats_full">Full</string>
+    <string name="stats_not_charging">Plugged in, not charging</string>
+    <string name="stats_unplugged">Not plugged in</string>
+    <string name="stats_power">Power</string>
+    <string name="stats_battery">Battery</string>
+    <string name="stats_temp">Temp</string>
+    <string name="stats_none">—</string>
+
     <string name="charge_mode_footer">Slower charging keeps the phone cooler and is gentler on the battery. Super fast needs the original 33 W charger.</string>
 </resources>
