@@ -204,7 +204,6 @@ on charger
     start vendor.hvdcp_opti
     exec_background - system system -- /vendor/bin/init.qti.chg_policy.sh
     mkdir /data/vendor/charge_logger 0771 system system
-    start charger
     class_start charger
 
 #Start mi_thermald

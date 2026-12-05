@@ -1,1 +1,8 @@
 allow charger_vendor vendor_sysfs_graphics:file rw_file_perms;
+
+# vendor.charger (health HAL in off-mode charging) runs as charger_vendor, so it
+# does not get the hal_health_default rules that let the health HAL read the
+# battery and usb power_supply nodes. Without these the level shown is wrong.
+allow charger_vendor sysfs:file r_file_perms;
+r_dir_file(charger_vendor, vendor_sysfs_battery_supply)
+r_dir_file(charger_vendor, vendor_sysfs_usb_supply)
