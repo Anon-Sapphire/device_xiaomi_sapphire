@@ -196,6 +196,8 @@ on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
 on charger
+    # vendor.charger does not touch the backlight, so turn it on here
+    write /sys/class/backlight/panel0-backlight/brightness 1000
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
     setprop persist.sys.offlinelog.poweroff_charger_log true
