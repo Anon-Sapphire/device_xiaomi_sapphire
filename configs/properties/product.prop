@@ -80,5 +80,7 @@ ro.vendor.radio.fastdormancy=true
 ro.vendor.radio.features_common=3
 
 # lmkd
-ro.lmk.psi_complete_stall_ms=70
+# AOSP default is 700. At 70, a short full stall already counts as critical
+# and lmkd kills cached apps, which then cold-start again.
+ro.lmk.psi_complete_stall_ms=700
 
