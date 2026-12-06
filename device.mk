@@ -336,6 +336,7 @@ PRODUCT_PACKAGES += \
     ueventd.qcom.rc
 
 PRODUCT_PACKAGES += \
+    init.charger_backlight.sh \
     init.class_main.sh \
     init.goodix.events.sh \
     init.kernel.post_boot-bengal.sh \

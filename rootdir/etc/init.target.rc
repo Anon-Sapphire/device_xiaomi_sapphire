@@ -198,6 +198,7 @@ on property:vendor.usb.controller=*
 on charger
     # vendor.charger does not touch the backlight, so turn it on here
     write /sys/class/backlight/panel0-backlight/brightness 1000
+    start vendor.charger_backlight
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
     setprop persist.sys.offlinelog.poweroff_charger_log true
@@ -293,3 +294,8 @@ on property:sys.boot_completed=1
 on property:persist.ro.ril.oem.btmac=*
   setprop ro.ril.oem.btmac ${persist.ro.ril.oem.btmac}
 
+service vendor.charger_backlight /vendor/bin/init.charger_backlight.sh
+    user system
+    group system graphics
+    disabled
+    oneshot
