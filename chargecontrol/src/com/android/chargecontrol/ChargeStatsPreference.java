@@ -10,6 +10,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.os.BatteryManager;
 import android.util.AttributeSet;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.preference.Preference;
@@ -17,13 +18,14 @@ import androidx.preference.PreferenceViewHolder;
 
 import java.util.Locale;
 
-/** "Right now": charging state, power into the battery, level and temperature. */
+/** Hero card: battery level, charging state, power into the battery and temperature. */
 public class ChargeStatsPreference extends Preference {
 
     private String mState = "";
     private String mPower = "";
     private String mLevel = "";
     private String mTemp = "";
+    private boolean mPlugged;
 
     public ChargeStatsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -45,7 +47,8 @@ public class ChargeStatsPreference extends Preference {
         int voltageMv = battery.getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0);
 
         boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING;
-        if (plugged == 0) {
+        mPlugged = plugged != 0;
+        if (!mPlugged) {
             mState = c.getString(R.string.stats_unplugged);
         } else if (status == BatteryManager.BATTERY_STATUS_FULL) {
             mState = c.getString(R.string.stats_full);
@@ -76,5 +79,7 @@ public class ChargeStatsPreference extends Preference {
         ((TextView) holder.findViewById(R.id.power)).setText(mPower);
         ((TextView) holder.findViewById(R.id.level)).setText(mLevel);
         ((TextView) holder.findViewById(R.id.temp)).setText(mTemp);
+        // Dim the plug while nothing is attached
+        ((ImageView) holder.findViewById(R.id.state_icon)).setAlpha(mPlugged ? 1f : 0.38f);
     }
 }

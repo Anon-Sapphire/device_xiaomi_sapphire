@@ -140,46 +140,6 @@ public final class ChargeUtils {
         return null;
     }
 
-    static int titleRes(String mode) {
-        switch (mode) {
-            case MODE_SLOW: return R.string.mode_slow_title;
-            case MODE_FAST: return R.string.mode_fast_title;
-            default: return R.string.mode_super_title;
-        }
-    }
-
-    static int shortRes(String mode) {
-        switch (mode) {
-            case MODE_SLOW: return R.string.mode_slow_short;
-            case MODE_FAST: return R.string.mode_fast_short;
-            default: return R.string.mode_super_short;
-        }
-    }
-
-    static int summaryRes(String mode) {
-        switch (mode) {
-            case MODE_SLOW: return R.string.mode_slow_summary;
-            case MODE_FAST: return R.string.mode_fast_summary;
-            default: return R.string.mode_super_summary;
-        }
-    }
-
-    static int tagsRes(String mode) {
-        switch (mode) {
-            case MODE_SLOW: return R.string.mode_slow_tags;
-            case MODE_FAST: return R.string.mode_fast_tags;
-            default: return R.string.mode_super_tags;
-        }
-    }
-
-    static int badgeRes(String mode) {
-        switch (mode) {
-            case MODE_SLOW: return R.drawable.ic_chg_badge_slow;
-            case MODE_FAST: return R.drawable.ic_chg_badge_fast;
-            default: return R.drawable.ic_chg_badge_super;
-        }
-    }
-
     private static String readLine(String path) {
         try (BufferedReader reader = new BufferedReader(new FileReader(path))) {
             String line = reader.readLine();
