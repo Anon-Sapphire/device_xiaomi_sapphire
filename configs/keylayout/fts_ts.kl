@@ -1,0 +1,12 @@
+# FocalTech touchscreen (input device "fts_ts")
+#
+# The touch IC reports gestures while the screen is off:
+#   KEY_WAKEUP (143): double tap (when enabled)
+#   KEY_GOTO   (354): single tap on the fingerprint area (FOD scan on)
+# Generic.kl does not map 354, so the single tap was dropped. Map both to
+# WAKEUP: tapping the fingerprint area wakes the lock screen with the
+# fingerprint icon, like on MIUI/HyperOS. With "Prevent accidental wake-up"
+# enabled, both are checked against the proximity sensor (pocket).
+
+key 143   WAKEUP
+key 354   WAKEUP
