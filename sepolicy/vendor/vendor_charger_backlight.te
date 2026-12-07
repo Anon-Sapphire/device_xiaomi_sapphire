@@ -9,5 +9,3 @@ allow vendor_charger_backlight sysfs:dir search;
 allow vendor_charger_backlight sysfs:lnk_file read;
 allow vendor_charger_backlight vendor_sysfs_graphics:dir search;
 allow vendor_charger_backlight vendor_sysfs_graphics:lnk_file read;
-allow vendor_charger_backlight vendor_shell_exec:file rx_file_perms;
-allow vendor_charger_backlight vendor_file:lnk_file read;
