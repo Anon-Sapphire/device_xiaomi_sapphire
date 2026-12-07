@@ -1,0 +1,18 @@
+# vendor.charger (health HAL in off-mode charging) sets up the display only
+# once, right when it starts (Charger::OnInit -> InitHealthdDraw -> gr_init).
+# In off-mode it starts before the panel is up, gr_init fails, and it never
+# draws: the boot logo stays on screen while it keeps running. Restart it
+# once the panel is up so its gr_init succeeds.
+
+service vendor.charger-wait /vendor/bin/vendor.charger-wait.sh
+    user root
+    group root
+    seclabel u:r:vendor_qti_init_shell:s0
+    oneshot
+    disabled
+
+on charger
+    start vendor.charger-wait
+
+on property:init.svc.vendor.charger-wait=stopped && property:ro.bootmode=charger
+    restart vendor.charger

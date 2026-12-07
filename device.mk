@@ -546,6 +546,8 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
+    $(LOCAL_PATH)/configs/charger/vendor.charger-wait.sh:$(TARGET_COPY_OUT_VENDOR)/bin/vendor.charger-wait.sh \
+    $(LOCAL_PATH)/configs/charger/vendor.charger.wait.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.charger.wait.rc \
     $(LOCAL_PATH)/configs/sensors/vendor.adsp-wait.sh:$(TARGET_COPY_OUT_VENDOR)/bin/vendor.adsp-wait.sh \
     $(LOCAL_PATH)/configs/sensors/vendor.sensors.wait.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.sensors.wait.rc
 
