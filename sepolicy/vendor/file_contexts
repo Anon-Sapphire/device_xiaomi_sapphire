@@ -20,7 +20,6 @@
 
 # Fix Goodix events
 /vendor/bin/init.goodix.events.sh                                       u:object_r:vendor_goodix_events_exec:s0
-/vendor/bin/init.charger_backlight.sh                                   u:object_r:vendor_charger_backlight_exec:s0
 
 # Mac Address
 /data/vendor/mac_addr(/.*)? u:object_r:vendor_mac_vendor_data_file:s0
