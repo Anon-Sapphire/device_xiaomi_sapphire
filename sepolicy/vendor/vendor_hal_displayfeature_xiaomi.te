@@ -15,3 +15,6 @@ allow hal_graphics_composer_default vendor_sensors_prop:file map;
 
 # Allow hal_graphics_composer_default to read vendor_sensors_prop
 allow hal_graphics_composer_default vendor_sensors_prop:file { getattr read };
+
+# Allow vendor_hal_displayfeature_xiaomi_default to set panel modes through disp_param
+allow vendor_hal_displayfeature_xiaomi_default sysfs_disp_param:file rw_file_perms;
