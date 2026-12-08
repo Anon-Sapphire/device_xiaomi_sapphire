@@ -1,8 +1,22 @@
-# vendor.charger (health HAL in off-mode charging) sets up the display only
-# once, right when it starts (Charger::OnInit -> InitHealthdDraw -> gr_init).
-# In off-mode it starts before the panel is up, gr_init fails, and it never
-# draws: the boot logo stays on screen while it keeps running. Restart it
-# once the panel is up so its gr_init succeeds.
+# Off-mode charging UI.
+#
+# The health HAL charger (android.hardware.health-service.qti --charger) sets up
+# the display only once, right when it starts, which in off-mode is before the
+# panel is up: it never draws and the Mi logo stays on screen. Restarting it
+# later was not enough, so use the system charger instead (as the TWRP
+# offline-charging fix for sapphire does) and start it only once the panel is up.
+#
+# This file is parsed after android.hardware.health-service.qti.rc, so the
+# override below replaces its vendor.charger definition.
+
+service vendor.charger /system/bin/charger
+    override
+    class charger
+    user system
+    group system graphics input
+    capabilities SYS_BOOT
+    seclabel u:r:charger:s0
+    disabled
 
 service vendor.charger-wait /vendor/bin/vendor.charger-wait.sh
     user root
@@ -15,4 +29,4 @@ on charger
     start vendor.charger-wait
 
 on property:init.svc.vendor.charger-wait=stopped && property:ro.bootmode=charger
-    restart vendor.charger
+    start vendor.charger
