@@ -18,3 +18,6 @@ set_prop(system_app, kprofile_prop)
 
 # Sunlight mode: Settings > Display > Sunlight mode
 set_prop(system_app, sunlight_prop)
+
+# Touch game mode: games put the touch IC in game mode
+set_prop(system_app, touchgame_prop)

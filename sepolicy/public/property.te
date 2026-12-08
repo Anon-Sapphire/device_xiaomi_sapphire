@@ -5,3 +5,6 @@ system_public_prop(kprofile_prop)
 
 # Sunlight mode HBM level, set by Sunlight (system_app), read by vendor.sunlight-hbm
 system_public_prop(sunlight_prop)
+
+# Touch game mode, set by SapphireTouchGame (system_app), read by vendor.touch-game
+system_public_prop(touchgame_prop)

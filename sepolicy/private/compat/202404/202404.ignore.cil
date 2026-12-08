@@ -15,6 +15,7 @@
     displayfeature
     kprofile_prop
     sunlight_prop
+    touchgame_prop
     vendor_camera_res_prop
     vendor_display_notch_prop
     vendor_hal_systemhelper_hwservice

@@ -1,0 +1,9 @@
+# Touch game mode: applies the state SapphireTouchGame publishes to the
+# FocalTech IC through the Xiaomi touch interface (/dev/xiaomi-touch).
+type vendor_touch_game, domain;
+type vendor_touch_game_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(vendor_touch_game)
+
+allow vendor_touch_game touchfeature_device:chr_file { ioctl open read write };
+get_prop(vendor_touch_game, touchgame_prop)

@@ -32,6 +32,9 @@
 # Sunlight mode
 /vendor/bin/vendor\.sunlight-hbm                                       u:object_r:vendor_sunlight_hbm_exec:s0
 
+# Touch game mode
+/vendor/bin/vendor\.touch-game                                         u:object_r:vendor_touch_game_exec:s0
+
 # Power
 /vendor/bin/hw/android\.hardware\.power-service\.lineage-libperfmgr   u:object_r:hal_power_default_exec:s0
 

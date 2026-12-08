@@ -19,3 +19,6 @@ persist.sys.kprofile.auto      u:object_r:kprofile_prop:s0 exact bool
 
 # Sunlight mode
 sys.sunlight.hbm               u:object_r:sunlight_prop:s0 exact int
+
+# Touch game mode
+sys.touchgame.state            u:object_r:touchgame_prop:s0 exact string

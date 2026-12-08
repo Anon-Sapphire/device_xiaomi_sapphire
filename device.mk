@@ -663,6 +663,11 @@ PRODUCT_PACKAGES += \
     SapphireSunlight \
     vendor.sunlight-hbm
 
+# Touch game mode (touch IC game mode and landscape edge filter in games)
+PRODUCT_PACKAGES += \
+    SapphireTouchGame \
+    vendor.touch-game
+
 # Vibrator
 PRODUCT_PACKAGES += \
     vendor.qti.hardware.vibrator.service
