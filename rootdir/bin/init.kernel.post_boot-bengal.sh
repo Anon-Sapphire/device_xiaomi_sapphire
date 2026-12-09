@@ -92,13 +92,9 @@ function configure_read_ahead_kb_values() {
     # /sys/block/dm-0/queue/read_ahead_kb to /sys/block/dm-10/queue/read_ahead_kb
     # /sys/block/sda/queue/read_ahead_kb to /sys/block/sdh/queue/read_ahead_kb
 
-    # Set 128 for <= 3GB &
-    # set 512 for >= 4GB targets.
-    if [ $MemTotal -le 3145728 ]; then
-	ra_kb=128
-    else
-	ra_kb=512
-    fi
+    # 128 KB on every target: the logical partitions are compressed erofs, and
+    # a larger window mostly reads and decompresses pages that are never used.
+    ra_kb=128
     if [ -f /sys/block/mmcblk0/bdi/read_ahead_kb ]; then
         echo $ra_kb > /sys/block/mmcblk0/bdi/read_ahead_kb
     fi
