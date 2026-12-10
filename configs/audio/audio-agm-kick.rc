@@ -23,5 +23,16 @@ service vendor.audio-agm-kick /vendor/bin/vendor.adsp-wait.sh 0
     oneshot
     disabled
 
-on property:init.svc.vendor.audio-agm-kick=stopped
+# Only while booting. After boot the ADSP is up, so when the HAL or
+# audioserver restarts later, a lookup of IAGM in the window before the new
+# HAL registers it starts the helper, which exits at once; restarting the
+# HAL from there starts the same race again and loops until a reboot, with
+# no audio at all.
+on early-boot
+    setprop vendor.audio.agm_kick.armed 1
+
+on property:sys.boot_completed=1
+    setprop vendor.audio.agm_kick.armed 0
+
+on property:init.svc.vendor.audio-agm-kick=stopped && property:vendor.audio.agm_kick.armed=1
     restart vendor.audio-hal
