@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="xiaomi_parts_title">Xiaomi Parts</string>
+    <string name="xiaomi_parts_summary">Sunlight mode, KProfiles, thermal</string>
+
+    <string name="category_display">Display</string>
+    <string name="category_performance">Performance &amp; battery</string>
+    <string name="category_sound">Sound</string>
+
+    <string name="sunlight_title">Sunlight mode</string>
+    <string name="sunlight_summary">Higher brightness outdoors</string>
+    <string name="saturation_title">Saturation</string>
+    <string name="saturation_summary">Colour intensity of the screen</string>
+    <string name="kprofiles_title">KProfiles</string>
+    <string name="kprofiles_summary">Kernel performance profile</string>
+    <string name="thermal_title">Thermal profiles</string>
+    <string name="thermal_summary">Per-app thermal behaviour</string>
+    <string name="charge_title">Charging mode</string>
+    <string name="charge_summary">Choose how fast the battery charges</string>
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_summary">Play a sound to push water out of the speaker</string>
+</resources>

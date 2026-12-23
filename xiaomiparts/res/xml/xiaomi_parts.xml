@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/xiaomi_parts_title">
+
+    <PreferenceCategory
+        android:key="category_display"
+        android:title="@string/category_display">
+
+        <Preference
+            android:key="sunlight"
+            android:title="@string/sunlight_title"
+            android:summary="@string/sunlight_summary">
+            <intent
+                android:targetPackage="org.lineageos.sunlight"
+                android:targetClass="org.lineageos.sunlight.SunlightActivity" />
+        </Preference>
+
+        <Preference
+            android:key="saturation"
+            android:title="@string/saturation_title"
+            android:summary="@string/saturation_summary">
+            <intent
+                android:targetPackage="com.android.saturation"
+                android:targetClass="com.android.saturation.SaturationActivity" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_performance"
+        android:title="@string/category_performance">
+
+        <Preference
+            android:key="kprofiles"
+            android:title="@string/kprofiles_title"
+            android:summary="@string/kprofiles_summary">
+            <intent
+                android:targetPackage="org.lineageos.kprofiles"
+                android:targetClass="org.lineageos.kprofiles.KProfilesActivity" />
+        </Preference>
+
+        <Preference
+            android:key="thermal"
+            android:title="@string/thermal_title"
+            android:summary="@string/thermal_summary">
+            <intent
+                android:targetPackage="com.android.thermal"
+                android:targetClass="com.android.thermal.ThermalActivity" />
+        </Preference>
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="category_sound"
+        android:title="@string/category_sound">
+
+        <Preference
+            android:key="clear_speaker"
+            android:title="@string/clear_speaker_title"
+            android:summary="@string/clear_speaker_summary">
+            <intent
+                android:targetPackage="com.android.clearspeaker"
+                android:targetClass="com.android.clearspeaker.ClearSpeakerActivity" />
+        </Preference>
+    </PreferenceCategory>
+</PreferenceScreen>

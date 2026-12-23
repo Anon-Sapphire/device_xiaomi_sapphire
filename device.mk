@@ -662,6 +662,7 @@ PRODUCT_COPY_FILES += \
 
 # KProfiles (Settings > Battery > Performance profile, and a QS tile)
 PRODUCT_PACKAGES += \
+    XiaomiPartsHub \
     SapphireKProfiles
 
 # Sunlight mode (Settings > Display > Sunlight mode, and a QS tile)
