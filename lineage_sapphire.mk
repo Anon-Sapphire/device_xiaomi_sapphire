@@ -39,3 +39,9 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="sapphire_global-user 15 AQ3A.240829.003 OS2.0.213.0.VNGMIXM release-keys" \
     BuildFingerprint=Redmi/sapphire_global/sapphire:15/AQ3A.240829.003/OS2.0.213.0.VNGMIXM:user/release-keys
+
+# AxionOS
+AXION_MAINTAINER := Hamxy
+AXION_PROCESSOR := Snapdragon_685
+AXION_CAMERA_REAR_INFO := 108,8,2
+AXION_CAMERA_FRONT_INFO := 16
