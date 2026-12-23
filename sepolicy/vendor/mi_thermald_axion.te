@@ -1,0 +1,6 @@
+# axion_thermald runs in the existing mi_thermald domain.
+vendor_internal_prop(vendor_axion_thermald_prop)
+get_prop(mi_thermald, vendor_axion_thermald_prop)
+
+# usb/online is only a fallback when battery/status is unreadable.
+r_dir_file(mi_thermald, vendor_sysfs_usb_supply)

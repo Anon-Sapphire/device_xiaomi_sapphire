@@ -50,7 +50,9 @@
 # Sensors
 /vendor/bin/hw/android\.hardware\.sensors-service\.xiaomi-multihal  u:object_r:hal_sensors_default_exec:s0
 /(vendor|system/vendor)/bin/vendor\.adsp-wait\.sh  u:object_r:vendor_qti_init_shell_exec:s0
-/(vendor|system/vendor)/bin/vendor\.charger-wait\.sh  u:object_r:vendor_qti_init_shell_exec:s0
 
 /sys/class/wakeup(/.*)?          u:object_r:sysfs_wakeup:s0
 /sys/devices/.*wakeup/.* u:object_r:sysfs_wakeup:s0
+
+# axion_thermald runs in the mi_thermald domain
+/(vendor|system/vendor)/bin/axion_thermald     u:object_r:mi_thermald_exec:s0

@@ -196,15 +196,27 @@ on property:vendor.usb.controller=*
     setprop sys.usb.controller ${vendor.usb.controller}
 
 on charger
+    # In charger mode, late-init never runs so /dev/.booting is never removed,
+    # causing ueventd's firmware handler to block vendor.modprobe indefinitely
+    # (vendor.all.modules.ready never becomes 1). Trigger firmware_mounts_complete
+    # first to remove /dev/.booting, then wait directly for /dev/dri/card0.
+    trigger firmware_mounts_complete
+    trigger sapphire_charger_start
+
+on sapphire_charger_start
+    wait /dev/dri/card0 15
+    chown system system /sys/class/backlight/panel0-backlight/brightness
+    chown system system /sys/class/backlight/panel0-backlight/max_brightness
+    write /sys/class/backlight/panel0-backlight/brightness 200
     setprop vendor.usb.controller 4e00000.dwc3
     setprop sys.usb.configfs 1
     setprop persist.sys.offlinelog.poweroff_charger_log true
-    wait /dev/qg
+    start vendor.charger
     start vendor.power_off_alarm
+    wait /dev/qg
     start vendor.hvdcp_opti
     exec_background - system system -- /vendor/bin/init.qti.chg_policy.sh
     mkdir /data/vendor/charge_logger 0771 system system
-    class_start charger
 
 #Start mi_thermald
     start mi_thermald
@@ -222,11 +234,31 @@ service vendor.per_mgr /vendor/bin/pm-service
     group system
     ioprio rt 4
 
-service mi_thermald /system/vendor/bin/mi_thermald
+# axion_thermald replaces Xiaomi's mi_thermald blob. Same service name, so every
+# existing "start mi_thermald" (boot and charger mode) runs it.
+service mi_thermald /vendor/bin/axion_thermald
+    override
     class main
     user root
-    group system
+    group root system
     seclabel u:r:mi_thermald:s0
+    # SIGTERM first so the daemon restores max freqs, re-onlines cores and
+    # clears charge limits itself before init would SIGKILL it.
+    gentle_kill
+    task_profiles ServiceCapacityLow
+
+# If it ever dies without cleaning up, undo every limit it may have set.
+on property:init.svc.mi_thermald=stopped
+    write /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq 9999999
+    write /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq 9999999
+    write /sys/devices/system/cpu/cpu2/online 1
+    write /sys/devices/system/cpu/cpu3/online 1
+    write /sys/devices/system/cpu/cpu6/online 1
+    write /sys/class/power_supply/battery/charge_control_limit 0
+    write /sys/class/qcom-battery/restrict_chg 0
+    write /sys/class/thermal/thermal_message/temp_state 0
+    write /sys/class/thermal/thermal_message/wifi_limit 0
+    write /sys/class/thermal/thermal_message/thermal_max_brightness 0
 
 service vendor.per_proxy /vendor/bin/pm-proxy
     class core

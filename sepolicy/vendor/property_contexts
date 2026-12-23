@@ -25,3 +25,6 @@ ro.vendor.camera.res.fmq.size  u:object_r:vendor_camera_res_prop:s0
 # NFC
 ro.nfc.port                              u:object_r:vendor_nfc_prop:s0
 
+
+# axion_thermald debug / ML-weights switches
+persist.vendor.axion_thermald.    u:object_r:vendor_axion_thermald_prop:s0

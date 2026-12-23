@@ -132,3 +132,10 @@ sh_binary {
     src: "bin/vendor_modprobe.sh",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "vendor.sapphire.charger.rc",
+    src: "etc/vendor.sapphire.charger.rc",
+    sub_dir: "init",
+    vendor: true,
+}
