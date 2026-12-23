@@ -35,7 +35,7 @@ ro.vendor.qti.va_aosp.support=1
 
 # HWUI
 debug.sf.enable_hwc_vds=0
-debug.sf.latch_unsignaled=1
+debug.sf.latch_unsignaled=0
 debug.hwui.skia_atrace_enabled=false
 config.disable_rtt=true
 
