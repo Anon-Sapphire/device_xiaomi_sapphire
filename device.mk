@@ -719,3 +719,6 @@ PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_cfg.ini_symlink \
     firmware_wlanmdsp.mbn_symlink
     
+
+# Lunaris launcher, only when packages/apps/LauncherLunaris exists
+$(call inherit-product-if-exists, packages/apps/LauncherLunaris/launcher.mk)
