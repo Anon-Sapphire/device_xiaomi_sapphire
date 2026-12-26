@@ -21,3 +21,7 @@ set_prop(system_app, sunlight_prop)
 
 # Touch game mode: games put the touch IC in game mode
 set_prop(system_app, touchgame_prop)
+
+# AxionParts / Axion widgets (system uid) look up cgroup v1 directories
+# (cpuset / memcg) for the performance widgets.
+allow system_app cgroup:dir search;
