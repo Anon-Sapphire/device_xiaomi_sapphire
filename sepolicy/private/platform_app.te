@@ -1,0 +1,4 @@
+# Launcher (platform_app): recents shows the RAM / swap use. It reads
+# /proc/swaps and the zram0 stats (/sys/block/zram0/mm_stat).
+allow platform_app proc_swaps:file r_file_perms;
+r_dir_file(platform_app, sysfs_zram)
