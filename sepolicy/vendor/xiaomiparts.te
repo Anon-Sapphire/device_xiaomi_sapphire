@@ -2,3 +2,8 @@
 allow mi_thermald sysfs_thermal_sconfig:file rw_file_perms;
 allow vendor_hal_perf_default sysfs_thermal_sconfig:file rw_file_perms;
 allow thermal_service sysfs_thermal_sconfig:file { getattr open read };
+
+# init.target.rc (on fs) chowns/chmods thermal_message/sconfig to system 0664
+# so the Thermal app can write it. The node carries the XiaomiParts label, so
+# the commands need setattr on that label (they run in vendor_init).
+allow { init vendor_init } sysfs_thermal_sconfig:file { getattr open read setattr };
