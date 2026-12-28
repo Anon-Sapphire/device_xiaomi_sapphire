@@ -35,5 +35,11 @@
                 android:name="com.android.settings.icon"
                 android:resource="@drawable/ic_xiaomi_parts" />
         </activity>
+
+        <activity
+            android:name=".PocketActivity"
+            android:exported="false"
+            android:label="@string/pocket_title"
+            android:theme="@style/Theme.SubSettingsBase" />
     </application>
 </manifest>

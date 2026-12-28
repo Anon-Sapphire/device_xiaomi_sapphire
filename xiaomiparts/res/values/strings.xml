@@ -15,6 +15,8 @@
     <string name="sunlight_summary">Higher brightness outdoors</string>
     <string name="saturation_title">Saturation</string>
     <string name="saturation_summary">Colour intensity of the screen</string>
+    <string name="pocket_title">Pocket mode</string>
+    <string name="pocket_summary">No accidental touches in a pocket</string>
     <string name="kprofiles_title">KProfiles</string>
     <string name="kprofiles_summary">Kernel performance profile</string>
     <string name="thermal_title">Thermal profiles</string>
@@ -23,4 +25,13 @@
     <string name="charge_summary">Choose how fast the battery charges</string>
     <string name="clear_speaker_title">Clear speaker</string>
     <string name="clear_speaker_summary">Play a sound to push water out of the speaker</string>
+
+    <string name="pocket_block_title">Block accidental touches</string>
+    <string name="pocket_block_summary">Shows a warning and ignores touches when the screen turns on in a pocket</string>
+    <string name="pocket_double_tap_title">Ignore double tap in a pocket</string>
+    <string name="pocket_double_tap_summary">Double tap does not wake the phone while the sensor at the top is covered</string>
+    <string name="pocket_sensor_title">Proximity sensor</string>
+    <string name="pocket_sensor_clear">Clear</string>
+    <string name="pocket_sensor_covered">Covered</string>
+    <string name="pocket_footer">The pocket is checked for a moment when the screen turns on. The sensors are off while the screen is off, so the phone can still sleep deeply.\n\nPress volume up to close the warning.</string>
 </resources>

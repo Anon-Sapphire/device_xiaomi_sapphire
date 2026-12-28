@@ -27,6 +27,15 @@
                 android:targetPackage="com.android.saturation"
                 android:targetClass="com.android.saturation.SaturationActivity" />
         </Preference>
+
+        <Preference
+            android:key="pocket"
+            android:title="@string/pocket_title"
+            android:summary="@string/pocket_summary">
+            <intent
+                android:targetPackage="org.lineageos.xiaomiparts"
+                android:targetClass="org.lineageos.xiaomiparts.PocketActivity" />
+        </Preference>
     </PreferenceCategory>
 
     <PreferenceCategory
