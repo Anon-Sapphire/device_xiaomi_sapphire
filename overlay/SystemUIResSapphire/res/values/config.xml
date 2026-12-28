@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Whether SystemUI draws the rounded corners of the screen itself. The glass of this panel is
+         rounded, so leave the two overlay layers out until the privacy dot needs them. -->
+    <bool name="config_drawSoftwareRoundedCorners">false</bool>
+</resources>
