@@ -17,6 +17,10 @@
     <!-- Doze: does this device support STATE_DOZE?  -->
     <bool name="doze_display_state_supported">true</bool>
 
+    <!-- Run the panel at 60 Hz instead of 120 Hz while the always-on display is showing. The panel
+         is in video mode, so it is refreshed all the time even when nothing changes. -->
+    <integer name="config_keyguardMaxRefreshRate">60</integer>
+
     <!-- If not zero, limits the internal screen recorder's framerate to the set value. -->
     <integer name="config_screenRecorderMaxFramerate">120</integer>
 
