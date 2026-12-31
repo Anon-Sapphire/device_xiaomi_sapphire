@@ -722,3 +722,9 @@ PRODUCT_PACKAGES += \
 
 # Lunaris launcher, only when packages/apps/LauncherLunaris exists
 $(call inherit-product-if-exists, packages/apps/LauncherLunaris/launcher.mk)
+
+# Lunaris LockStyles, made by lockstyles/apply.sh
+$(call inherit-product-if-exists, packages/apps/LockStyles/lockstyles.mk)
+
+# Compile SystemUI fully ahead of time (smoother shade on first use)
+PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
