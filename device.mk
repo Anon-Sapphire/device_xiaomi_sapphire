@@ -728,3 +728,6 @@ $(call inherit-product-if-exists, packages/apps/LockStyles/lockstyles.mk)
 
 # Compile SystemUI fully ahead of time (smoother shade on first use)
 PRODUCT_DEXPREOPT_SPEED_APPS += SystemUI
+
+# Lunaris Optimization Engine, made by opt_engine/apply.sh
+$(call inherit-product-if-exists, packages/apps/OptimizationEngine/optengine.mk)
